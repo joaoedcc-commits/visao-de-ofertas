@@ -64,6 +64,10 @@ def main():
         print(__doc__); return
 
     cfg = load_settings()
+    if cmd == "ciclo" and cfg.get("modo") != "automatico":
+        # sai antes de exigir as chaves: em modo teste o agendador nao falha a cada 5 minutos
+        log.info("Modo teste no settings.json: nada a enviar.")
+        return
     shopee, llm = ShopeeClient(), make_llm()
     wa = EvolutionClient() if cmd != "testar" else None
     group = os.environ.get("WHATSAPP_GROUP_ID", "")
