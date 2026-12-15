@@ -76,8 +76,8 @@ def main():
     except EvolutionError as e:
         raise SystemExit(f"Erro: {e}")
     except Exception as e:
-        raise SystemExit(f"Não consegui falar com a Evolution API ({e}). "
-                         "O Docker está rodando? Veja: docker compose ps")
+        raise SystemExit(f"Não consegui falar com a API do WhatsApp ({e}). "
+                         "Confira UAZAPI_URL e UAZAPI_INSTANCE_TOKEN.")
 
 
 if __name__ == "__main__":

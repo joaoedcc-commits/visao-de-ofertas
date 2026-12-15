@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       comando:
-        description: "ciclo = publica se for a hora; testar = so monta e mostra; enviar-um = manda 1 agora"
+        description: "ciclo = publica se for a hora; testar = so monta e mostra; enviar-um = manda 1 agora; whats-status = ve se o WhatsApp esta conectado; whats-teste = manda um texto de teste ao grupo"
         type: choice
         default: ciclo
-        options: [ciclo, testar, enviar-um]
+        options: [ciclo, testar, enviar-um, whats-status, whats-teste]
 
 permissions:
   contents: write
@@ -59,7 +59,15 @@ jobs:
         if: inputs.comando == 'ciclo' || inputs.comando == ''
         run: python apps/api/rodizio.py || true
 
+      - name: Conferir WhatsApp
+        if: startsWith(inputs.comando, 'whats-')
+        working-directory: apps/api
+        run: |
+          cmd="${{ inputs.comando }}"
+          python whatsapp_setup.py "${cmd#whats-}"
+
       - name: Rodar
+        if: ${{ !startsWith(inputs.comando, 'whats-') }}
         working-directory: apps/api
         run: python visao.py ${{ inputs.comando || 'ciclo' }}
 
