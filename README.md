@@ -1,0 +1,37 @@
+# Visão de Ofertas — robô de disparo de óculos
+
+Irmão do Bolso Feliz: mesmo motor (Shopee afiliados → filtro e pontuação → frase da IA → WhatsApp pela UAZAPI),
+mas só publica **óculos**. Roda no GitHub Actions a cada 5 minutos, sem depender do computador.
+
+## O que muda em relação ao Bolso Feliz
+
+- **Só óculos.** O rodízio alterna entre 7 tipos: sol feminino, sol masculino, polarizado (esses 3 com prioridade),
+  armação de grau, luz azul, esportivo e infantil (`apps/api/rodizio.py`).
+- **Filtro de nome.** Todo produto precisa ter "óculos" ou "armação" no nome e não pode ser acessório
+  (estojo, cordão, flanela, lente de contato...). Ajuste em `nome_deve_conter` / `nome_nao_pode_conter` no `settings.json`.
+- **Ritmo menor:** 3 mensagens por hora, das 9h às 21h (nicho menor que o do Bolso Feliz; dá para subir depois).
+- **Assinatura própria:** "👓 Visão de Ofertas — óculos com desconto todo dia!" (`modules/copywriter/writer.py`).
+- **Histórico separado** em `data/ofertas.db`.
+- Começa em `"modo": "teste"`: nada é enviado até você trocar para `"automatico"`.
+
+## Segredos (Settings → Secrets and variables → Actions)
+
+| Nome | Valor |
+| --- | --- |
+| `SHOPEE_APP_ID` / `SHOPEE_APP_SECRET` | app de afiliado da Shopee (pode ser o mesmo do Bolso Feliz) |
+| `UAZAPI_URL` | endereço do servidor da sua UAZAPI (ex.: `https://suaconta.uazapi.com`) |
+| `UAZAPI_INSTANCE_TOKEN` | token da instância/número do robô de óculos |
+| `WHATSAPP_GROUP_ID` | ID do grupo de óculos (termina em `@g.us`) |
+| `GROQ_API_KEY` | opcional: IA grátis da Groq para a frase de abertura |
+
+## Testar no computador
+
+```
+cd apps/api
+pip install -r requirements.txt
+python whatsapp_setup.py grupos   # lista os grupos e IDs do número conectado
+python visao.py testar            # monta uma mensagem de óculos e mostra (não envia)
+python visao.py enviar-um         # envia uma agora
+```
+
+No GitHub: **Actions → Visao de Ofertas → Run workflow** com `testar` ou `enviar-um`.
