@@ -3,7 +3,7 @@
 Uso (dentro de apps/api):
   python whatsapp_setup.py conectar   -> mostra o QR Code no navegador
   python whatsapp_setup.py status     -> diz se o WhatsApp está conectado
-  python whatsapp_setup.py grupos     -> lista seus grupos e os IDs
+  python whatsapp_setup.py grupos     -> lista seus grupos e os IDs (grupos oculos = só os com 'oculos' no nome)
   python whatsapp_setup.py teste      -> envia UMA mensagem de teste ao grupo do .env
 """
 import os
@@ -28,6 +28,12 @@ def qr_html(base64_img: str) -> Path:
 <img src="{base64_img}" style="width:320px"><p>Esta página atualiza sozinha a cada 10 segundos.</p>
 </body></html>""", encoding="utf-8")
     return f
+
+
+def _sem_acento(texto) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(texto or "").lower())
+    return "".join(ch for ch in t if not unicodedata.combining(ch))
 
 
 def conectar(c: EvolutionClient):
@@ -63,8 +69,17 @@ def main():
         elif cmd == "status":
             print("Estado:", c.state(), "(open = conectado)")
         elif cmd == "grupos":
+            # filtro opcional (python whatsapp_setup.py grupos oculos): no GitHub o log
+            # e publico, entao la so aparecem os grupos com esse pedaco no nome
+            filtro = _sem_acento(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].strip() else ""
+            achou = 0
             for g in c.groups():
+                if filtro and filtro not in _sem_acento(g["nome"]):
+                    continue
+                achou += 1
                 print(f"{g['nome']}\n   ID: {g['id']}")
+            if not achou:
+                print("Nenhum grupo encontrado" + (f" com '{sys.argv[2]}' no nome." if filtro else "."))
         elif cmd == "teste":
             gid = os.environ.get("WHATSAPP_GROUP_ID", "")
             if not gid:

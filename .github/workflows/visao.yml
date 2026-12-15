@@ -7,10 +7,14 @@ on:
   workflow_dispatch:
     inputs:
       comando:
-        description: "ciclo = publica se for a hora; testar = so monta e mostra; enviar-um = manda 1 agora; whats-status = ve se o WhatsApp esta conectado; whats-teste = manda um texto de teste ao grupo"
+        description: "ciclo = publica se for a hora; testar = so monta e mostra; enviar-um = manda 1 agora; whats-status = ve se o WhatsApp esta conectado; whats-teste = manda um texto de teste ao grupo; whats-grupos = mostra o ID dos grupos cujo nome tem o filtro"
         type: choice
         default: ciclo
-        options: [ciclo, testar, enviar-um, whats-status, whats-teste]
+        options: [ciclo, testar, enviar-um, whats-status, whats-teste, whats-grupos]
+      filtro:
+        description: "so para whats-grupos: parte do nome do grupo (o log do repositorio e publico, entao so aparecem os grupos com esse nome)"
+        type: string
+        default: "culos"
 
 permissions:
   contents: write
@@ -64,7 +68,9 @@ jobs:
         working-directory: apps/api
         run: |
           cmd="${{ inputs.comando }}"
-          python whatsapp_setup.py "${cmd#whats-}"
+          python whatsapp_setup.py "${cmd#whats-}" "$FILTRO"
+        env:
+          FILTRO: ${{ inputs.filtro }}
 
       - name: Rodar
         if: ${{ !startsWith(inputs.comando, 'whats-') }}
