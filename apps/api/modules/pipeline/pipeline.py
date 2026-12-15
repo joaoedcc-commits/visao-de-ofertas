@@ -69,7 +69,9 @@ def e_oculos(nome, cfg) -> bool:
     nao = [_sem_acento(x) for x in cfg.get("nome_nao_pode_conter") or []]
     if deve and not any(x in n for x in deve):
         return False
-    return not any(x in n for x in nao)
+    # palavra inteira: "pet" nao pode barrar "competicao", nem "colar" barrar "escolar"
+    import re
+    return not any(re.search(r"\b" + re.escape(x) + r"\b", n) for x in nao if x)
 
 
 def collect_candidates(cfg, shopee) -> tuple[list, list]:
