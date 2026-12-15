@@ -64,7 +64,11 @@ class UazapiClient:
         """Retorna dict com 'base64' (QR code) para escanear."""
         data = self._request("POST", "/instance/connect")
         # normaliza: uazapi pode retornar qrcode ou base64
-        qr = data.get("qrcode") or data.get("base64") or data.get("qr")
+        inst = data.get("instance") if isinstance(data.get("instance"), dict) else {}
+        qr = (data.get("qrcode") or data.get("base64") or data.get("qr")
+              or inst.get("qrcode") or inst.get("base64") or inst.get("qr"))
+        if qr and not str(qr).startswith("data:"):
+            qr = "data:image/png;base64," + str(qr)
         return {"base64": qr} if qr else data
 
     def state(self) -> str:
