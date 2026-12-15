@@ -94,6 +94,7 @@
     "nota_minima": 4.7,
     "vendas_minimas": 100,
     "nao_repetir_dias": 20,
+    "repetir_apos_horas": 72,
     "desconto_maximo": 60,
     "mostrar_preco_de": false,
     "aviso_preco": true,

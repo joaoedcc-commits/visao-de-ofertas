@@ -167,21 +167,27 @@ def run_cycle(cfg, shopee, llm, wa, db, now, send, group_id="", slot=None) -> di
     cands = [p for p in cands if e_oculos(p.get("productName"), cfg)]
     log.info("%d de %d candidatos sao oculos de verdade", len(cands), antes)
 
-    dias = int(cfg["nao_repetir_dias"])
-    cands = [p for p in cands if not db.recently_sent(p.get("itemId"), now, dias)
-             and not db.nome_repetido(p.get("productName"), now, dias)]
-    # dois anuncios do mesmo produto no mesmo ciclo: fica so um
-    unicos, vistos = [], set()
-    for p in cands:
-        chave = normalizar_nome(p.get("productName"))
-        if chave and chave in vistos:
-            continue
-        vistos.add(chave)
-        unicos.append(p)
-    cands = unicos
-    cap = float(cfg.get("desconto_maximo", 60))
-    cands = [p for p in cands if float(p.get("priceDiscountRate") or 0) <= cap]  # descontos muito altos costumam ser suspeitos
-    ranked = rank(cands, _filters(cfg), cfg.get("pesos"), top=8)
+    def _aprovados(janela_dias):
+        sel = [p for p in cands if not db.recently_sent(p.get("itemId"), now, janela_dias)
+               and not db.nome_repetido(p.get("productName"), now, janela_dias)]
+        # dois anuncios do mesmo produto no mesmo ciclo: fica so um
+        unicos, vistos = [], set()
+        for p in sel:
+            chave = normalizar_nome(p.get("productName"))
+            if chave and chave in vistos:
+                continue
+            vistos.add(chave)
+            unicos.append(p)
+        cap = float(cfg.get("desconto_maximo", 60))
+        unicos = [p for p in unicos if float(p.get("priceDiscountRate") or 0) <= cap]  # descontos muito altos costumam ser suspeitos
+        return rank(unicos, _filters(cfg), cfg.get("pesos"), top=8)
+
+    ranked = _aprovados(float(cfg["nao_repetir_dias"]))
+    horas = float(cfg.get("repetir_apos_horas") or 0)
+    if not ranked and horas > 0:
+        # acabaram os ineditos: vale repetir oculos que ja sairam ha mais de X horas
+        ranked = _aprovados(horas / 24)
+        log.info("Sem oculos ineditos: repetindo os enviados ha mais de %g horas (%d opcoes)", horas, len(ranked))
     log.info("%d produtos aprovados nos filtros", len(ranked))
 
     erro_foto = None

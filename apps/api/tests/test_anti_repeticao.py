@@ -152,3 +152,19 @@ def test_peso_do_rodizio_usa_conversao_por_post_e_inclui_nicho_zerado():
                                            ["natal", "jardim"])
     assert pesos["jardim"] == 1.0
     assert checar_visitas.multiplicadores({}, {}, ["natal"]) == {}
+
+
+def test_sem_inedito_repete_so_o_enviado_ha_mais_de_72_horas():
+    from datetime import timedelta
+    cfg = {**CFG, "repetir_apos_horas": 72}
+    db = Store(":memory:")
+    db.add(NOW - timedelta(hours=80), "enviado", None, {"itemId": "1", "productName": "Oculos Antigo"})
+    db.add(NOW - timedelta(hours=10), "enviado", None, {"itemId": "2", "productName": "Oculos Recente"})
+    itens = [prod("1", "Oculos Antigo"), prod("2", "Oculos Recente")]
+    r = run_cycle(cfg, FakeShopee(itens), llm, FakeWA(), db, NOW, True, "g", "12:00")
+    assert r["status"] == "enviado" and str(r["product"]["itemId"]) == "1"
+    # sem a regra das 72 horas, nada sai
+    db2 = Store(":memory:")
+    db2.add(NOW - timedelta(hours=80), "enviado", None, {"itemId": "1", "productName": "Oculos Antigo"})
+    r2 = run_cycle(CFG, FakeShopee([prod("1", "Oculos Antigo")]), llm, FakeWA(), db2, NOW, True, "g", "12:00")
+    assert r2["status"] == "sem_produto"
