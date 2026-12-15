@@ -55,3 +55,19 @@ def test_requires_key(monkeypatch):
     except UazapiError:
         return
     raise AssertionError("deveria exigir a chave")
+
+
+def test_state_formato_com_dict():
+    from modules.whatsapp.uazapi import UazapiClient
+
+    class C(UazapiClient):
+        def __init__(self, resp):
+            super().__init__(url="http://x", token="k")
+            self.resp = resp
+
+        def _request(self, *a, **k):
+            return self.resp
+
+    assert C({"status": {"connected": True, "loggedIn": True}}).state() == "open"
+    assert C({"status": {"connected": False, "loggedIn": False}}).state() == "desconectado"
+    assert C({"status": "connected"}).state() == "open"

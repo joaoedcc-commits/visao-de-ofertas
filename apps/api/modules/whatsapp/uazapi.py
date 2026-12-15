@@ -71,6 +71,12 @@ class UazapiClient:
         data = self._request("GET", "/instance/status")
         # uazapi: status 'connected'/'connecting'/'disconnected'
         st = data.get("status") or data.get("state") or "desconhecido"
+        if isinstance(st, dict):
+            # este servidor responde {"connected": bool, "loggedIn": bool, ...}
+            if st.get("connected") and st.get("loggedIn", True):
+                return "open"
+            inst = data.get("instance") if isinstance(data.get("instance"), dict) else {}
+            st = inst.get("status") or ("desconectado" if st.get("connected") is False else "desconhecido")
         # mapeia para o vocabulário do Evolution ('open' = conectado)
         if st in ("connected", "open"):
             return "open"
