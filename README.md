@@ -9,7 +9,7 @@ mas só publica **óculos**. Roda no GitHub Actions a cada 5 minutos, sem depend
   armação de grau, luz azul, esportivo e infantil (`apps/api/rodizio.py`).
 - **Filtro de nome.** Todo produto precisa ter "óculos" ou "armação" no nome e não pode ser acessório
   (estojo, cordão, flanela, lente de contato...). Ajuste em `nome_deve_conter` / `nome_nao_pode_conter` no `settings.json`.
-- **Ritmo menor:** 3 mensagens por hora, das 9h às 21h (nicho menor que o do Bolso Feliz; dá para subir depois).
+- **Ritmo:** 7 mensagens por hora, das 9h às 21h.
 - **Assinatura própria:** "👓 Visão de Ofertas — óculos com desconto todo dia!" (`modules/copywriter/writer.py`).
 - **Histórico separado** em `data/ofertas.db`.
 - Começa em `"modo": "teste"`: nada é enviado até você trocar para `"automatico"`.

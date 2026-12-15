@@ -2,10 +2,10 @@
     "modo": "teste",
     "janela_inicio": "09:00",
     "janela_fim": "21:00",
-    "mensagens_por_hora": 3,
+    "mensagens_por_hora": 7,
     "variacao_minutos": 2,
     "tolerancia_minutos": 30,
-    "intervalo_minimo_minutos": 10,
+    "intervalo_minimo_minutos": 5,
     "dias_da_semana": [
         0,
         1,
