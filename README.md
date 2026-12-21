@@ -12,7 +12,7 @@ mas só publica **óculos**. Roda no GitHub Actions a cada 5 minutos, sem depend
 - **Ritmo:** 7 mensagens por hora, das 9h às 21h.
 - **Assinatura própria:** "👓 Visão de Ofertas — óculos com desconto todo dia!" (`modules/copywriter/writer.py`).
 - **Histórico separado** em `data/ofertas.db`. Não repete o mesmo óculos por 20 dias; se faltar produto inédito, pode repetir um enviado há mais de 72 horas (`repetir_apos_horas`).
-- Começa em `"modo": "teste"`: nada é enviado até você trocar para `"automatico"`.
+- Para pausar, troque `"modo": "automatico"` por `"modo": "teste"` no `settings.json`.
 
 ## Segredos (Settings → Secrets and variables → Actions)
 

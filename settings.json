@@ -1,5 +1,5 @@
 {
-    "modo": "teste",
+    "modo": "automatico",
     "janela_inicio": "09:00",
     "janela_fim": "21:00",
     "mensagens_por_hora": 7,
