@@ -3,3 +3,4 @@
 2026-12-21T16:05:41 | x2 desde 2026-12-21T13:13:49 | busca falhou em 4 consulta(s): óculos polarizado p1: error [10000]: System Error
 2026-12-21T16:21:19 | x1 desde 2026-12-21T16:21:19 | busca falhou em 4 consulta(s): óculos esportivo p1: error [10000]: System Error
 2026-12-21T16:26:21 | x1 desde 2026-12-21T16:26:21 | busca falhou em 3 consulta(s): óculos de sol infantil p1: error [10000]: System Error
+2026-12-21T17:08:05 | x1 desde 2026-12-21T17:08:05 | busca falhou em 4 consulta(s): óculos luz azul p1: error [10000]: System Error
