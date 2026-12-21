@@ -1,7 +1,7 @@
 # Visão de Ofertas — robô de disparo de óculos
 
 Irmão do Bolso Feliz: mesmo motor (Shopee afiliados → filtro e pontuação → frase da IA → WhatsApp pela UAZAPI),
-mas só publica **óculos**. Roda no GitHub Actions a cada 5 minutos, sem depender do computador.
+mas só publica **óculos**. Roda no GitHub Actions, sem depender do computador: o workflow **Plantao** fica ligado ~5h30 rodando um ciclo a cada 5 minutos e agenda o próximo sozinho (igual ao Bolso Feliz). O cron de 5 minutos fica como reserva.
 
 ## O que muda em relação ao Bolso Feliz
 
