@@ -9,5 +9,5 @@
 2026-12-22T16:03:12 | x1 desde 2026-12-22T16:03:12 | envio sem resposta no WhatsApp (armacao): pode nao estar saindo
 2026-12-22T16:14:31 | x1 desde 2026-12-22T16:14:31 | envio sem resposta no WhatsApp (esportivo): pode nao estar saindo
 2026-12-23T13:20:36 | x2 desde 2026-12-23T12:11:11 | envio sem resposta no WhatsApp (polarizado): pode nao estar saindo
-2026-12-23T12:22:50 | x1 desde 2026-12-23T12:22:50 | envio sem resposta no WhatsApp (sol_masculino): pode nao estar saindo
+2026-12-23T14:45:58 | x2 desde 2026-12-23T12:22:50 | envio sem resposta no WhatsApp (sol_masculino): pode nao estar saindo
 2026-12-23T13:47:49 | x1 desde 2026-12-23T13:47:49 | envio sem resposta no WhatsApp (sol_feminino): pode nao estar saindo
