@@ -4,7 +4,7 @@
 2026-12-23T14:29:13 | x3 desde 2026-12-21T16:21:19 | busca falhou em 4 consulta(s): óculos esportivo p1: error [10000]: System Error
 2026-12-25T16:55:26 | x14 desde 2026-12-21T16:26:21 | busca falhou em 3 consulta(s): óculos de sol infantil p1: error [10000]: System Error
 2026-12-25T14:10:04 | x10 desde 2026-12-21T17:08:05 | busca falhou em 4 consulta(s): óculos luz azul p1: error [10000]: System Error
-2026-12-23T12:53:45 | x4 desde 2026-12-22T09:28:12 | busca falhou em 5 consulta(s): óculos de sol feminino p1: error [10000]: System Error
+2026-12-25T17:51:56 | x5 desde 2026-12-22T09:28:12 | busca falhou em 5 consulta(s): óculos de sol feminino p1: error [10000]: System Error
 2026-12-22T12:39:57 | x1 desde 2026-12-22T12:39:57 | envio sem resposta no WhatsApp (luz_azul): pode nao estar saindo
 2026-12-22T16:03:12 | x1 desde 2026-12-22T16:03:12 | envio sem resposta no WhatsApp (armacao): pode nao estar saindo
 2026-12-24T09:12:25 | x2 desde 2026-12-22T16:14:31 | envio sem resposta no WhatsApp (esportivo): pode nao estar saindo
