@@ -10,5 +10,5 @@
 2026-12-24T09:12:25 | x2 desde 2026-12-22T16:14:31 | envio sem resposta no WhatsApp (esportivo): pode nao estar saindo
 2026-12-23T13:20:36 | x2 desde 2026-12-23T12:11:11 | envio sem resposta no WhatsApp (polarizado): pode nao estar saindo
 2026-12-23T14:45:58 | x2 desde 2026-12-23T12:22:50 | envio sem resposta no WhatsApp (sol_masculino): pode nao estar saindo
-2026-12-23T13:47:49 | x1 desde 2026-12-23T13:47:49 | envio sem resposta no WhatsApp (sol_feminino): pode nao estar saindo
+2026-12-25T20:43:50 | x2 desde 2026-12-23T13:47:49 | envio sem resposta no WhatsApp (sol_feminino): pode nao estar saindo
 2026-12-24T15:57:19 | x3 desde 2026-12-23T17:46:32 | busca falhou em 5 consulta(s): armação de óculos p1: error [10000]: System Error
