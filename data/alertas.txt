@@ -8,7 +8,7 @@
 2026-12-30T13:56:38 | x4 desde 2026-12-22T12:39:57 | envio sem resposta no WhatsApp (luz_azul): pode nao estar saindo
 2026-12-30T19:05:33 | x4 desde 2026-12-22T16:03:12 | envio sem resposta no WhatsApp (armacao): pode nao estar saindo
 2026-12-30T14:02:46 | x4 desde 2026-12-22T16:14:31 | envio sem resposta no WhatsApp (esportivo): pode nao estar saindo
-2026-12-30T19:37:56 | x10 desde 2026-12-23T12:11:11 | envio sem resposta no WhatsApp (polarizado): pode nao estar saindo
+2026-12-30T20:48:06 | x11 desde 2026-12-23T12:11:11 | envio sem resposta no WhatsApp (polarizado): pode nao estar saindo
 2026-12-30T20:41:56 | x11 desde 2026-12-23T12:22:50 | envio sem resposta no WhatsApp (sol_masculino): pode nao estar saindo
 2026-12-30T20:20:36 | x8 desde 2026-12-23T13:47:49 | envio sem resposta no WhatsApp (sol_feminino): pode nao estar saindo
 2026-12-29T20:51:07 | x8 desde 2026-12-23T17:46:32 | busca falhou em 5 consulta(s): armação de óculos p1: error [10000]: System Error
