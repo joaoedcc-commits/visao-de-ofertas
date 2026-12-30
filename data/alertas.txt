@@ -7,7 +7,7 @@
 2026-12-30T12:27:08 | x16 desde 2026-12-22T09:28:12 | busca falhou em 5 consulta(s): óculos de sol feminino p1: error [10000]: System Error
 2026-12-30T13:56:38 | x4 desde 2026-12-22T12:39:57 | envio sem resposta no WhatsApp (luz_azul): pode nao estar saindo
 2026-12-29T11:12:43 | x3 desde 2026-12-22T16:03:12 | envio sem resposta no WhatsApp (armacao): pode nao estar saindo
-2026-12-29T11:23:56 | x3 desde 2026-12-22T16:14:31 | envio sem resposta no WhatsApp (esportivo): pode nao estar saindo
+2026-12-30T14:02:46 | x4 desde 2026-12-22T16:14:31 | envio sem resposta no WhatsApp (esportivo): pode nao estar saindo
 2026-12-29T20:29:17 | x9 desde 2026-12-23T12:11:11 | envio sem resposta no WhatsApp (polarizado): pode nao estar saindo
 2026-12-30T11:40:40 | x9 desde 2026-12-23T12:22:50 | envio sem resposta no WhatsApp (sol_masculino): pode nao estar saindo
 2026-12-29T20:35:49 | x7 desde 2026-12-23T13:47:49 | envio sem resposta no WhatsApp (sol_feminino): pode nao estar saindo
